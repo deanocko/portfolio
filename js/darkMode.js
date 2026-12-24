@@ -16,6 +16,17 @@ function setTheme(theme, persist) {
 	}
 }
 
+// Cross-fade the whole page between themes (timing in site.css).
+// Switches instantly for reduced motion or browsers without View Transitions.
+function fadeToTheme(theme, persist) {
+	const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+	if (!document.startViewTransition || reduceMotion) {
+		setTheme(theme, persist);
+		return;
+	}
+	document.startViewTransition(() => setTheme(theme, persist));
+}
+
 function initTheme() {
 	const saved = storedTheme();
 	const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -29,12 +40,12 @@ document.addEventListener("DOMContentLoaded", () => {
 	if (toggleButton) {
 		toggleButton.addEventListener("click", () => {
 			const current = document.documentElement.getAttribute("data-theme") || "light";
-			setTheme(current === "light" ? "dark" : "light", true);
+			fadeToTheme(current === "light" ? "dark" : "light", true);
 		});
 	}
 
 	window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
-		if (!storedTheme()) setTheme(e.matches ? "dark" : "light", false);
+		if (!storedTheme()) fadeToTheme(e.matches ? "dark" : "light", false);
 	});
 
 	// Mobile menu

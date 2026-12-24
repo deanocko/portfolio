@@ -21,7 +21,7 @@
 			'<div class="wrap">' +
 			'<p class="eyebrow">' + eyebrow + '</p>' +
 			'<div class="footer-top">' +
-			'<h2 class="display">Have a project?</h2>' +
+			'<h2 class="display">Get in touch</h2>' +
 			'<div class="footer-links">' +
 			'<a data-link="email" class="btn btn-light">Email me</a>' +
 			'<a data-link="linkedin" target="_blank" rel="noopener" class="btn btn-outline-dark">LinkedIn ↗</a>' +

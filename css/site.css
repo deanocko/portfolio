@@ -464,6 +464,7 @@ body.site {
 	align-items: start;
 	margin-top: 40px;
 }
+.lab-main { display: flex; flex-direction: column; gap: 24px; }
 .lab-photo { margin: 0; }
 .lab-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .lab-body { display: flex; flex-direction: column; gap: 28px; }
